@@ -1,6 +1,7 @@
 // RTK port constants (mirror Rust defaults)
 export const RAW_CAP = 10 * 1024 * 1024;      // 10 MiB
 export const MIN_COMPRESS_SIZE = 500;          // bytes; skip tiny blobs
+export const NORMALIZE_MIN_CHARS = 400;        // upstream RTK_PROXY_NORM default floor
 export const HEADROOM_TOOL_OUTPUT_MAX_DEPTH = 8; // bound native tool-output traversal
 export const DETECT_WINDOW = 1024;             // autodetect peeks first N chars
 export const GIT_DIFF_HUNK_MAX_LINES = 100;    // per-hunk line cap (compact_diff max_hunk_lines)
@@ -10,12 +11,16 @@ export const GIT_DIFF_CONTEXT_BUDGET_DIVISOR = 10; // diff-wide leading-context 
 export const GIT_LOG_MAX_COMMITS = 50;         // gitLog commit cap (pipe_cmd git_log_wrapper limit)
 export const GIT_LOG_BODY_LINES = 3;           // commit body lines kept per commit
 export const DEDUP_MIN_RUN = 3;                // engine dedup: collapse runs of >= N identical lines
-export const DEDUP_LINE_MAX = 2000;            // dedupLog truncation cap (9router safeguard)
+// dedupLog has no line cap: upstream's collapse keeps the whole block, and a
+// cap would drop the tail the model may still need.
 
 // Rust pipe_cmd.rs parity caps
 export const GREP_PER_FILE_MAX = 10;           // match rust: matches.iter().take(10)
 export const FIND_PER_DIR_MAX = 10;            // match rust: files.iter().take(10)
 export const FIND_TOTAL_DIR_MAX = 20;          // match rust: dirs.iter().take(20)
+
+// git status is never capped: upstream's pipe formatter keeps every file line
+// (src/cmds/git/git_cmd.rs format_status_output).
 
 // ls compact_ls (rtk/src/cmds/system/ls.rs)
 export const LS_INVENTORY_MAX = 50;            // CAP_INVENTORY: max listing lines shown
@@ -29,8 +34,8 @@ export const LS_NOISE_DIRS = [
   ".idea", ".vscode", ".vs", "*.egg-info", ".eggs"
 ];
 
-// tree filter_tree_output cap (no rust cap, we add one to be safe)
-export const TREE_MAX_LINES = 200;
+// tree filter matches upstream filter_tree_output: no line cap, only the
+// trailing "N directories, M files" summary is removed.
 
 // Cursor Glob "Result of search in '...' (total N files):" list
 export const SEARCH_LIST_PER_DIR_MAX = 10;
@@ -68,5 +73,19 @@ export const FILTERS = {
   BUILD_OUTPUT: "build-output",
   TSC: "tsc",
   VITEST: "vitest",
-  PHPUNIT: "phpunit"
+  PHPUNIT: "phpunit",
+  PYTEST: "pytest",
+  GO_TEST: "go-test"
 };
+
+// Lossy filters that can silently drop content the model needs: the middle of
+// read files, diff context, or error lines when a timestamped log / stack trace
+// is misdetected as grep output. When autodetect matches one of these, the text
+// is left untouched (no fall-through to another filter).
+export const DISABLED_FILTERS = new Set([
+  FILTERS.GIT_LOG,
+  FILTERS.GIT_DIFF,
+  FILTERS.GREP,
+  FILTERS.READ_NUMBERED,
+  FILTERS.SMART_TRUNCATE
+]);

@@ -1,6 +1,5 @@
 // Port of filter_tree_output (rtk/src/cmds/system/tree.rs:65-94)
 // Removes summary line (e.g. "5 directories, 23 files") and trailing blanks.
-import { TREE_MAX_LINES } from "../constants.js";
 
 export function tree(input) {
   const lines = input.split("\n");
@@ -20,13 +19,8 @@ export function tree(input) {
     filtered.pop();
   }
 
-  // Cap overly long trees (JS-only safeguard; Rust has no cap)
-  if (filtered.length > TREE_MAX_LINES) {
-    const cut = filtered.length - TREE_MAX_LINES;
-    return filtered.slice(0, TREE_MAX_LINES).join("\n") + `\n... +${cut} more lines\n`;
-  }
-
-  // Rust: filtered_lines.join("\n") + "\n"
+  // No line cap: upstream filter_tree_output keeps every entry, and dropping
+  // the tail loses content the model needs.
   return filtered.join("\n") + "\n";
 }
 

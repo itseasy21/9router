@@ -13,6 +13,8 @@ import { searchList } from "./filters/searchList.js";
 import { tsc } from "./filters/tsc.js";
 import { vitest } from "./filters/vitest.js";
 import { phpunit } from "./filters/phpunit.js";
+import { pytest } from "./filters/pytest.js";
+import { goTest } from "./filters/goTest.js";
 
 const REGISTRY = {
   [FILTERS.GIT_DIFF]: gitDiff,
@@ -28,7 +30,9 @@ const REGISTRY = {
   [FILTERS.SEARCH_LIST]: searchList,
   [FILTERS.TSC]: tsc,
   [FILTERS.VITEST]: vitest,
-  [FILTERS.PHPUNIT]: phpunit
+  [FILTERS.PHPUNIT]: phpunit,
+  [FILTERS.PYTEST]: pytest,
+  [FILTERS.GO_TEST]: goTest
 };
 
 // Rust resolve_filter aliases (pipe_cmd.rs): grep|rg, find|fd

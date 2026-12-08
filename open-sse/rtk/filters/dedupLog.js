@@ -3,9 +3,9 @@
 // Adjacent-only, non-blank lines only, run >= 3: the line is kept once followed
 // by an explicit `[xN]` count. Shorter runs pass through untouched, blank-line
 // runs are exempt (the marker would cost more than it saves), and ordering is
-// preserved. The hard line cap is a 9router safeguard on top of the upstream
-// rules so a pathological blob cannot defeat the compressor.
-import { DEDUP_LINE_MAX, DEDUP_MIN_RUN } from "../constants.js";
+// preserved. No line cap: upstream's collapse keeps the whole block, and a cap
+// would drop the tail the model may still need.
+import { DEDUP_MIN_RUN } from "../constants.js";
 
 export function dedupLog(input) {
   const lines = input.split("\n");
@@ -24,11 +24,6 @@ export function dedupLog(input) {
       for (let k = 0; k < run; k++) out.push(line);
     }
     i += run;
-
-    if (out.length >= DEDUP_LINE_MAX) {
-      out.push(`... (truncated at ${DEDUP_LINE_MAX} lines)`);
-      return out.join("\n");
-    }
   }
 
   return out.join("\n");
