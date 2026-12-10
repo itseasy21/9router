@@ -33,8 +33,10 @@ import TraeExecutor from "./trae.js";
 import ZedExecutor from "./zed.js";
 import WindsurfExecutor from "./windsurf.js";
 import { DefaultExecutor } from "./default.js";
+import { ClaudeExecutor } from "./claude.js";
 import { MinimaxCodeExecutor } from "./minimax-code.js";
 import { DevinCliExecutor } from "./devin-cli.js";
+import { MistralExecutor } from "./mistral.js";
 import { ModalExecutor } from "./modal.js";
 import { GlmExecutor } from "./glm.js";
 import { AgentRouterExecutor } from "./agentrouter.js";
@@ -44,6 +46,7 @@ const executors = {
   glm: new GlmExecutor(),
   antigravity: new AntigravityExecutor(),
   azure: new AzureExecutor(),
+  claude: new ClaudeExecutor(),
   "gemini-cli": new GeminiCLIExecutor(),
   github: new GithubExecutor(),
   iflow: new IFlowExecutor(),
@@ -85,6 +88,7 @@ const executors = {
   "minimax-code": new MinimaxCodeExecutor("minimax-code"),
   "minimax-code-global": new MinimaxCodeExecutor("minimax-code-global"),
   "devin-cli": new DevinCliExecutor(),
+  mistral: new MistralExecutor(),
   modal: new ModalExecutor(),
   agentrouter: new AgentRouterExecutor(),
   "aws-quick": new AwsQuickExecutor(),
@@ -144,5 +148,6 @@ export { default as TraeExecutor } from "./trae.js";
 export { default as ZedExecutor } from "./zed.js";
 export { default as WindsurfExecutor } from "./windsurf.js";
 export { DevinCliExecutor } from "./devin-cli.js";
+export { MistralExecutor } from "./mistral.js";
 export { GlmExecutor } from "./glm.js";
 export { AwsQuickExecutor } from "./aws-quick.js";

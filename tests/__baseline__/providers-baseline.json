@@ -1408,6 +1408,9 @@
       "header": "Authorization",
       "scheme": "bearer"
     },
+    "quirks": {
+      "reasoningAliasFields": true
+    },
     "timeoutMs": 180000,
     "retry": {
       "502": {
