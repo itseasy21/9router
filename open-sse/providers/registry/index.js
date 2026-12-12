@@ -157,6 +157,7 @@ import p159 from "./opendesign-go.js";
 import p160 from "./deeprelay.js";
 import p161 from "./qwencloud.js";
 import p162 from "./desearch.js";
+import p163 from "./google-ai-plan.js";
 export default [
   p0,
   p1,
@@ -313,4 +314,5 @@ export default [
   p160,
   p161,
   p162,
+  p163,
 ];
